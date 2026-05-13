@@ -35,16 +35,16 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     
                     <ul class="navbar-nav mx-auto text-primary">
-                        <li class="navbar-item" aria-current="page">
+                        <li class="nav-item" aria-current="page">
                             <a class="nav-link text-white" href="#">Explorar Cursos</a>
                         </li>
-                        <li class="navbar-item" aria-current="page">
+                        <li class="nav-item" aria-current="page">
                             <a class="nav-link text-white" href="#">Minhas Habilidades</a>
                         </li>
-                        <li class="navbar-item" aria-current="page">
+                        <li class="nav-item" aria-current="page">
                             <a class="nav-link text-white" href="#">Comunidade</a>
                         </li>
-                        <li class="navbar-item" aria-current="page">
+                        <li class="nav-item" aria-current="page">
                             <a class="nav-link text-white" href="#">Como Funciona</a>
                         </li>
                     </ul>
@@ -78,7 +78,7 @@
                 </button>
                 <button class="bnt card-style-aureon" type="button">
                     <i class="bi bi-hand-index-thumb display-5 home-bnt-icons"></i>
-                    <p class="fs-6 text-white pt-1"> Desing de Interface </p>
+                    <p class="fs-6 text-white pt-1">Design de Interface</p>
                 </button>
                 <button class="bnt card-style-aureon" type="button">
                     <i class="bi bi-stars display-5 home-bnt-icons"></i>
@@ -105,7 +105,7 @@
             </div>
 
             <div class="pb-5" hidden>
-                <p class="fs-2 text-font-aureon-logo"> Troca de Abilidades <span class="bi bi-stars"></span> </p>
+                <p class="fs-2 text-font-aureon-logo"> Troca de Habilidades <span class="bi bi-stars"></span> </p>
             </div>
         </main>
         <!-- #endregion -->
@@ -137,10 +137,34 @@
         </footer>
         <!-- #endregion -->
 
+        <!-- #region Widget de chat MVP (FAQ) -->
+        <div id="aureon-chat-root" class="aureon-chat-root">
+            <button type="button" id="aureon-chat-toggle" class="aureon-chat-toggle" aria-expanded="false" aria-controls="aureon-chat-panel">
+                <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                <span class="visually-hidden">Abrir assistente Aureon</span>
+            </button>
+            <div id="aureon-chat-panel" class="aureon-chat-panel" hidden role="dialog" aria-modal="true" aria-labelledby="aureon-chat-title">
+                <div class="aureon-chat-panel-header">
+                    <h2 id="aureon-chat-title" class="aureon-chat-panel-title">Assistente Aureon</h2>
+                    <button type="button" id="aureon-chat-close" class="aureon-chat-close" aria-label="Fechar chat">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div id="aureon-chat-messages" class="aureon-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+                <form id="aureon-chat-form" class="aureon-chat-form">
+                    <label for="aureon-chat-input" class="visually-hidden">Sua mensagem</label>
+                    <input type="text" id="aureon-chat-input" class="aureon-chat-input" autocomplete="off" placeholder="Escreva sua pergunta…" maxlength="500">
+                    <button type="submit" class="aureon-chat-send">Enviar</button>
+                </form>
+            </div>
+        </div>
+        <!-- #endregion -->
+
         <!-- #region
         -- SCRIPTS DO JS -- 
         Carregado somente quando a pagina inteira for carregada -->
-        <script type="text/javascript" src="./src/scripts/featuredCards.js"></script>
+        <script defer src="./src/scripts/featuredCards.js"></script>
+        <script defer src="./src/scripts/chatbot.js"></script>
         <!-- #endregion -->
     </body>
 </html>
