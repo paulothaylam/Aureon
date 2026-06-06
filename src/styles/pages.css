@@ -1,0 +1,218 @@
+/* Esse aqui é pra bagunça, 
+uso esse pra caso eu queira utilizar classes para paginas especificas */
+
+/* #region Pagina da Home */
+
+
+/* Pagina Home com aquela logo de "Bem vindo ao Aureon" */
+#home-welcome-logo {height: 4rem; font-size: 5rem;}
+
+/* Button onde voce vai para outras partes mais avancadas do site */
+#home-btns button {
+    width: 200px;
+    height: 150px;
+
+    /* Isso vai fazer o texto ficar invisivel, 
+    e adicionando apenas a "sombra" dele */
+    .home-btn-icons {
+        background: var(--home-btns-border-gradient) text;
+        color: transparent;
+        text-shadow: 
+            0 0 10px var(--home-btns-main-color-1), 
+            0 0 20px var(--home-btns-main-color-1), 
+            0 0 30px var(--home-btns-main-color-2);
+    }
+}
+
+/* O card de destaque do home do site */
+#featured-cards {
+    /* O cabeçalho do texto 
+    - onde fica o nome e as setinhas */
+    #featured-cards-header {
+        .btn-featured-cards {
+            --bs-btn-color: var(--bs-white);
+            --bs-btn-hover-color: var(--home-btns-main-color-1);
+            --bs-btn-active-color: var(--home-btns-main-color-2);
+            border: none;
+        }
+        
+
+        /* Apenas o nome ficar no centro quando o site estiver em tamanho mobile */
+        @media (max-width: 768px) {
+            justify-content: center !important;
+        }
+
+        /* Botoes sumirem quando o site estiver do tamanho de celular */
+        #featured-cards-header-buttons {
+            @media (max-width: 768px) {
+                display: none;
+            }
+        }
+    }
+
+    /* Body do card em destaque */
+    #featured-cards-body {
+        /* Adicionando opção de dar scroll no container */
+        overflow-x: scroll;
+        scrollbar-width: none;
+
+        /* Define o tamanho de cada card */
+        .btn-featured-card {
+            padding: 0;
+            width: 11.7rem; height: 12.5rem;
+        }
+
+        /* Define o estilo da imagem do topo de cada card */
+        .btn-featured-card-thumb {
+            width: 94%;
+            height: 50%;
+            margin: 0 auto;
+
+            /* Uso fit cover para a imagem ficar com a proporcao 
+            correta mesmo que ele prescise corta certa parte dela  */
+            object-fit: cover; 
+        }
+
+        /* Onde fica a parte de informação adicional (estrelas - e perfil) */
+        .btn-featured-card-bottom {
+            font-size: .7rem;
+            .featured-card-prof-icon {
+                width: 1rem;
+                height: 1rem;
+                object-fit: cover;
+            }
+        }
+
+        /* Fonte quebra quando passa de dois paragrafos */
+        .line-clamp-card-2{
+            /* Para o texto nao ultrapassar a linha do topo */
+            display: -webkit-box;
+            -webkit-box-orient: vertical;  
+
+            /* Limite de no maximo 2 linhas */
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+
+            /* Cortar a parte de baixo do texto */
+            overflow: hidden;
+            word-break: break-all; 
+        }
+
+    }
+}
+
+/* #endregion */
+
+#container-input-main {
+        @media (max-width: 850px)
+    { 
+        flex-direction: column;
+    }
+    
+}
+
+.comm-comentary {
+    display: flex;
+    @media (max-width: 850px)
+    {   
+        flex-direction: column;
+    }
+}
+
+#comm-main-sect {
+    display: flex;
+
+    @media (max-width: 850px)
+    {   
+        flex-direction: column-reverse;
+    }
+}
+
+/* Fonte quebra quando passa de um paragrafo */
+.line-clamp-card-1{
+    /* Para o texto nao ultrapassar a linha do topo */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;  
+
+    /* Limite de no maximo 2 linhas */
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+
+    /* Cortar a parte de baixo do texto */
+    overflow: hidden;
+    word-break: break-all; 
+}
+
+#question-input
+{
+    width:100%;
+    height: 40px;
+    border-radius: 5px;
+}
+
+#comm-top-card {
+    height: 20px;
+}
+
+#comm-right-main-sect {
+    width: 30%;
+    
+    height: 1%;
+    padding: 1rem;
+    @media (max-width: 850px)
+    {   
+        width: 100%;
+    }
+}
+
+.card-questions {
+    width: 100%;
+    color: var(--bs-white);
+    background-color: transparent;
+    border-radius: 1.3rem;
+}
+
+.question-card-prof-icon {
+    box-sizing: border-box;
+    display: inline-block;
+
+    padding: 3px; 
+    background: 
+        linear-gradient(transparent, transparent) padding-box, 
+        var(--comm-btns-border-gradient) border-box; 
+    
+    border-radius: 50px; 
+    overflow: hidden; 
+    border: 1px solid transparent;
+
+    width: 55px;
+    height: 55px;
+
+    img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+
+}
+
+.comm-respond-button {
+    --bs-btn-color: var(--bs-black);
+    --bs-btn-hover-color: var(--secondary-color);
+    --bs-btn-active-color: var(--primary-color);
+
+    width: 15%;
+}
+
+.comm-container-question {
+    /* border: solid #88EAF2 1px; */
+    /* border-radius: 10px; */
+    /* background-color: #88e9f22a; */
+
+    border-image: url('./../../assets/images/buttons/commSec.png') 
+    39 37 38 37 fill / 39px 37px 38px 37px;
+    /* padding: 5px; */
+
+
+}

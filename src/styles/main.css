@@ -1,0 +1,19 @@
+/* Organizo Todo o css aqui */
+
+/* Fica a base, desde de blibliotecas, variaveis e reset css */
+@import 'base.css';
+
+/* Onde fica toda o padrão estrutural do site fotter, nav, forms, etc */
+@import 'layout.css';
+
+/* Onde fica todos os componentes interativos botões, cards, forms, modais */
+@import 'components.css';
+
+/* Nao sei se foi uma boa escolha mas, deixei o chatbox separaado do resto */
+@import 'chatbot.css'; 
+
+/* Estilos especificos usados em so um website */
+@import 'pages.css';
+
+/* Classes utilitarias */
+@import 'utils.css';

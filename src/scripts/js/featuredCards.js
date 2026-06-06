@@ -1,4 +1,6 @@
 const SCROLL_SPEED = 218;
+const IMG_INFIX = 'https://res.cloudinary.com/dizaldd1w/image/upload/'
+console.log("Hello World");
 
 const featuredCards = document.getElementById('featured-cards-body');
 const leftArrow = document.getElementById('featured-cards-left-arrow');
@@ -9,29 +11,29 @@ if (!featuredCards || !leftArrow || !rightArrow) {
 } else {
     function addFeaturedCard(cardImgSrc, cardTitleName, profileName, profileIconSrc, star) {
         const safeName = (n) =>
-            typeof n === 'string' && /^[a-zA-Z0-9._-]+$/.test(n) ? n : null;
-        const img = safeName(cardImgSrc);
-        const prof = safeName(profileIconSrc);
+        typeof n === 'string' && /^[a-zA-Z0-9._-]+$/.test(n) ? n : null;
+        const img = cardImgSrc;
+        const prof = profileIconSrc;
         if (!img || !prof) return;
 
         const card = document.createElement('button');
-        card.className = 'card flex-shrink-0 bnt bnt-featured-card card-style-aureon';
+        card.className = 'btn card flex-shrink-0 btn btn-featured-card card-style-aureon';
 
         const cardThumb = document.createElement('img');
-        cardThumb.src = `./assets/images/cards/${img}`;
-        cardThumb.className = 'bnt-featured-card-thumb card-img-top mt-2 rounded';
+        cardThumb.src = `${IMG_INFIX}${img}`;
+        cardThumb.className = 'btn-featured-card-thumb card-img-top mt-2 rounded';
 
         const cardBody = document.createElement('div');
         cardBody.className =
             'card-body text-white d-flex px-2 py-0 flex-column justify-content-between';
 
         const cardTitle = document.createElement('p');
-        cardTitle.className = 'card-title fs-6 line-clamp-card text-start';
+        cardTitle.className = 'card-title fs-6 line-clamp-card-2 text-start';
         cardTitle.textContent = cardTitleName;
         cardThumb.alt = String(cardTitleName).slice(0, 200);
 
         const cardInfo = document.createElement('div');
-        cardInfo.className = 'bnt-featured-card-info pb-2 d-flex justify-content-between';
+        cardInfo.className = 'btn-featured-card-bottom pb-2 d-flex justify-content-between';
 
         const cardProfile = document.createElement('a');
         cardProfile.className =
@@ -39,8 +41,8 @@ if (!featuredCards || !leftArrow || !rightArrow) {
 
         const cardProfileIcon = document.createElement('img');
         cardProfileIcon.className = 'my-0 py-0 rounded-pill img-fluid featured-card-prof-icon';
-        cardProfileIcon.src = `./assets/images/profile/${prof}`;
-        cardProfileIcon.alt = '';
+        cardProfileIcon.src = `${IMG_INFIX}${prof}`;
+        cardProfileIcon.alt = 'AA';
 
         const cardNickname = document.createElement('p');
         cardNickname.textContent = profileName;
@@ -52,6 +54,7 @@ if (!featuredCards || !leftArrow || !rightArrow) {
         const cardStar = document.createElement('p');
         cardStar.className = 'py-0 my-0';
         cardStar.appendChild(document.createTextNode(String(star) + ' '));
+        
         const starIcon = document.createElement('span');
         starIcon.className = 'bi bi-star-fill';
         cardStar.appendChild(starIcon);
@@ -70,10 +73,10 @@ if (!featuredCards || !leftArrow || !rightArrow) {
 
     for (let i = 0; i < 10; i++) {
         addFeaturedCard(
-            'ceumacard.jpg',
+            'v1780186794/bed64db3-b73f-4dde-bb68-7bb493343491.png',
             'Universidade Ceuma (ou Uniceuma) é uma tradicional instituição de ensino superior particular com sede em São Luís, Maranhão, fundada em 1990',
             'ceumaofficial',
-            'ceumaofficial.png',
+            'v1780186481/img-2026-05-30-21-14-40_gds2dk.png',
             '5.0'
         );
     }

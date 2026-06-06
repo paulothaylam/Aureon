@@ -1,0 +1,13 @@
+/* Utilidades rapidas para ajustar coisas aleatorias no html */
+
+/* #region Areon Font Utils */
+.text-aureon {
+    color: var(--secondary-color) !important;
+}
+
+.text-font-aureon-logo {
+    font-family: 'Dream Avenue', Arial, sans-serif;
+    color: var(--secondary-color);
+    font-size: 1.7rem;
+}
+/* #endregion */

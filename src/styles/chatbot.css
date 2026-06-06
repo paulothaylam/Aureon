@@ -1,0 +1,169 @@
+/* Chat widget MVP */
+.aureon-chat-root {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1080;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.aureon-chat-toggle {
+    width: var(--aureon-chat-toggle-size);
+    height: var(--aureon-chat-toggle-size);
+    border-radius: 50%;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    background: var(--secondary-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.aureon-chat-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.aureon-chat-toggle:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+.aureon-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--aureon-chat-toggle-size) + 0.75rem);
+    width: min(28rem, calc(100vw - 2rem));
+    max-height: min(38rem, 82vh);
+    min-height: 24rem;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--primary-color);
+    border: 2px solid var(--home-btns-main-color-1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.aureon-chat-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid rgba(201, 205, 247, 0.2);
+}
+
+.aureon-chat-panel-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.aureon-chat-close {
+    border: none;
+    background: transparent;
+    color: var(--secondary-color);
+    padding: 0.35rem;
+    line-height: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.aureon-chat-close:hover {background: rgba(201, 205, 247, 0.12);}
+
+.aureon-chat-messages {
+    flex: 1;
+    min-height: 14rem;
+    overflow-y: auto;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.aureon-chat-msg {display: flex;}
+
+.aureon-chat-msg--user {justify-content: flex-end;}
+
+.aureon-chat-msg--bot {justify-content: flex-start;}
+
+.aureon-chat-bubble {
+    margin: 0;
+    max-width: 92%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.aureon-chat-msg--user .aureon-chat-bubble {
+    background: linear-gradient(135deg, var(--home-btns-main-color-1), var(--home-btns-main-color-2));
+    color: #fff;
+}
+
+.aureon-chat-msg--bot .aureon-chat-bubble {
+    background: rgba(201, 205, 247, 0.12);
+    color: #e8e9f4;
+    border: 1px solid rgba(201, 205, 247, 0.2);
+}
+
+.aureon-chat-form {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem 0.95rem;
+    border-top: 1px solid rgba(201, 205, 247, 0.15);
+    align-items: center;
+}
+
+.aureon-chat-input {
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 205, 247, 0.25);
+    background: rgba(23, 28, 48, 0.9);
+    color: #fff;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9375rem;
+}
+
+.aureon-chat-input::placeholder {color: rgba(255, 255, 255, 0.45);}
+
+.aureon-chat-input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(201, 205, 247, 0.2);
+}
+
+.aureon-chat-send {
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid var(--secondary-color);
+    background: transparent;
+    color: var(--secondary-color);
+    padding: 0.55rem 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.aureon-chat-send:hover {background: rgba(201, 205, 247, 0.12);}
+
+@media (max-width: 576px) {
+    .aureon-chat-root {
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+
+    .aureon-chat-panel {
+        width: calc(100vw - 1.5rem);
+        min-height: 20rem;
+        max-height: min(36rem, 78vh);
+    }
+}

@@ -1,0 +1,50 @@
+/* Base do estilo do site (variaveis e reset) e biblioteca */
+
+/* Bootstrap e Bootstrap Icon */
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css');
+
+/* Bliblioteca de animações */
+@import url('https://cdn.jsdelivr.net/gh/IanLunn/Hover@master/css/hover-min.css');
+
+/* #region Variaveis */
+:root {
+  --page-width: 75vw;
+  --aureon-chat-toggle-size: 3.75rem;
+  
+  /* Variaveis de cores */
+  --primary-color: #171C30;
+  --secondary-color: #C9CDF7;
+
+  /* Home Buttons */
+  --home-btns-main-color-1: #515F80;
+  --home-btns-main-color-2: #6F6782;
+  --home-btns-border-gradient: linear-gradient(to right, var(--home-btns-main-color-1), var(--home-btns-main-color-2));
+
+  --comm-btns-border-color-1: #41FDFE;
+  --comm-btns-border-color-2: #F5C5F7;
+  --comm-btns-border-gradient: linear-gradient(to bottom right, var(--comm-btns-border-color-1), var(--comm-btns-border-color-2));
+
+  @media (max-width: 768px){--page-width: 90vw;}
+}
+/* #endregion */
+
+/* #region Adicionando a fonte */
+@font-face {
+  font-family: 'Dream Avenue';
+  src: 
+    url('../../assets/fonts/DreamAvenue.woff2') format('woff2'),
+    url('../../assets/fonts/DreamAvenue.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+/* #endregion */
+
+/* #region Reset css normal */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* #endregion */

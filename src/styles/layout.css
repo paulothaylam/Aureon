@@ -1,0 +1,33 @@
+/* Aqui meche com estilazação de tags (grid, container, header, footer) */
+
+html, body {
+    max-width: 100%;
+    color: var(--bs-white);
+
+    background: 
+        var(--primary-color) url('../../assets/images/background.png')
+        center no-repeat
+        ;
+
+    background-size: cover;
+    background-position-y: top 100%;
+    background-attachment: local    ;
+}
+
+.hvr-underline-from-center::before {
+    background-color: var(--secondary-color);
+    
+    height: 1px !important;
+}
+
+footer {
+    width: var(--page-width);
+    margin: 0 auto;
+}
+
+main {
+    width: var(--page-width);
+    margin: 0 auto;    
+    min-height: 100vh;
+    padding-top: 20px;
+}
